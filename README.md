@@ -25,4 +25,8 @@ Every push to `main` runs all the checks on GitHub: the five locks, the kernels,
 adversarial tests. Each run shows a table of results and keeps the logs as the artifact `verification-results`.
 To run them yourself: `for s in locks kernels semantic adversarial report; do scripts/verify.sh $s; done`.
 
+**Disclosure.** Claude, Anthropic's AI model, wrote this Lean code and drafted the paper. It also worked out
+the corrections and proofs. The original system and its membership relation are from the MathOverflow question
+[Can Set Theory be turned into Infinite Arithmetic?](https://mathoverflow.net/questions/456029/can-set-theory-be-turned-into-infinite-arithmetic)
+
 `InfArith/Calculus` is adapted from the author's MAC-NF repository.
