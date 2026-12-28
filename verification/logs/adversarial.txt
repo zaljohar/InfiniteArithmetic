@@ -1,0 +1,29 @@
+OK          reject  exit 1   Comparator: altered-ZFC-axiom
+OK          reject  exit 1   Comparator: altered-IA-axiom
+OK          accept  exit 0   Comparator: control
+OK          reject  exit 1   Comparator: altered-theorem
+OK          reject  exit 1   Comparator: sorry-as-solution
+OK          reject  exit 1   Comparator: hidden-axiom
+OK          reject  exit 1   leanchecker: proof of ia_proves_zfc replaced by another proof
+OK          reject  exit 1   leanchecker: proof of ia_proves_zfc replaced by 0
+OK          accept  exit 0   leanchecker: untouched export
+OK          reject  exit 1   leanchecker-paranoid: proof of ia_proves_zfc replaced by another proof
+OK          reject  exit 1   leanchecker-paranoid: proof of ia_proves_zfc replaced by 0
+OK          accept  exit 0   leanchecker-paranoid: untouched export
+OK          reject  exit 1   lean4lean: proof of ia_proves_zfc replaced by 0
+OK          reject  exit 1   lean4lean: proof of ia_proves_zfc replaced by another proof
+OK          reject  exit 101 nanoda: proof of ia_proves_zfc replaced by 0
+OK          accept  exit 0   lean4lean: untouched export
+OK          reject  exit 101 nanoda: proof of ia_proves_zfc replaced by another proof
+OK          reject  exit 1   con-leche: proof of ia_proves_zfc replaced by 0
+OK          reject  exit 1   con-ron: proof of ia_proves_zfc replaced by 0
+OK          accept  exit 0   nanoda: untouched export
+OK          reject  exit 1   con-leche: proof of ia_proves_zfc replaced by another proof
+OK          reject  exit 1   con-ron: proof of ia_proves_zfc replaced by another proof
+OK          accept  exit 0   con-leche: untouched export
+OK          accept  exit 0   con-ron: untouched export
+OK          reject  exit 1   nanoda: Classical.choice not permitted
+
+real	0m55.085s
+user	1m55.619s
+sys	0m7.245s

@@ -1,0 +1,5 @@
+Lean default kernel rejects the solution: while replaying declaration 'InfArith.ia_proves_zfc':
+(kernel) declaration type mismatch, 'InfArith.ia_proves_zfc' has type
+  Nat
+but it is expected to have type
+  ∀ (φ : InfArith.SFm), InfArith.ZFC φ → InfArith.Proves (InfArith.Th InfArith.IA) φ.interp.sentence

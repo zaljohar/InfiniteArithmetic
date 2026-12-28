@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "InfArith.core_proves_zfc",
+    "InfArith.ia_proves_zfc",
+    "InfArith.core_interprets_zfc",
+    "InfArith.zfc_consistent_of_core",
+    "InfArith.ia_consistent",
+    "InfArith.core_proves_valuation2",
+    "InfArith.core_proves_successorCardinals",
+    "InfArith.pairing_total_injective",
+    "InfArith.ackermann_agreement",
+    "InfArith.posted_inconsistent",
+    "InfArith.plain_pair_collision"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

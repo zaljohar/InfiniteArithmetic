@@ -1,0 +1,2 @@
+checked 9921 declarations
+exit 0

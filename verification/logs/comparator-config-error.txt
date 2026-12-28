@@ -1,0 +1,6 @@
+error: the external kernel `nanoda` has the name of a kernel Lake runs itself
+
+real	0m0.251s
+user	0m0.033s
+sys	0m0.020s
+exit 2

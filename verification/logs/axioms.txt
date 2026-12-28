@@ -1,0 +1,12 @@
+'InfArith.core_proves_zfc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfArith.ia_proves_zfc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfArith.core_interprets_zfc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfArith.zfc_consistent_of_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfArith.ia_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfArith.core_proves_valuation2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfArith.core_proves_successorCardinals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfArith.pairing_total_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfArith.ackermann_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfArith.posted_inconsistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfArith.plain_pair_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

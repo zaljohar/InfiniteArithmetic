@@ -1,0 +1,19 @@
+verification/SemanticAudit.lean:42:69: warning: Unused tactic linter: `exact (h1 x y).symm` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+verification/SemanticAudit.lean:43:58: warning: Unused tactic linter: `exact h2 a' b' c d` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+verification/SemanticAudit.lean:43:147: warning: Unused tactic linter: `exact h3 a' b' c d` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+verification/SemanticAudit.lean:47:54: warning: Unused tactic linter: `exact h1 x y` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+verification/SemanticAudit.lean:48:79: warning: Unused tactic linter: `exact (h2 a' b' c d).symm` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+verification/SemanticAudit.lean:48:168: warning: Unused tactic linter: `exact (h3 a' b' c d).symm` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+exit 0

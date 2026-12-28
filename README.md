@@ -1,1 +1,22 @@
-# InfiniteArithmetic
+# Infinite arithmetic interprets ZFC, in Lean
+
+The paper is [Infinite arithmetic interprets ZFC](https://claude.ai/artifact/VQofFNht6TvsN7PDh84R1Z).
+Lean 4.37.1, Mathlib v4.37.1. Start with `InfArith/Definitions.lean` (every definition) and
+`InfArith/Results.lean` (every result). `Proves` is derivability in a finitary calculus, not truth.
+
+| Theorem | Content |
+| --- | --- |
+| `ia_proves_zfc`, `core_proves_zfc` | IA proves each ZFC axiom under digit membership; `core` omits Valuation 2, Valuation 4 and Successor Cardinals |
+| `core_interprets_zfc` | every theorem of ZFC translates to a theorem of the core axioms |
+| `zfc_consistent_of_core` | if the core axioms are consistent, so is ZFC |
+| `ia_consistent` | IA is consistent (has a model in Lean) |
+| `core_proves_valuation2`, `core_proves_successorCardinals` | axioms 16 and 19 are redundant |
+| `pairing_total_injective` | the pairing function is defined everywhere and one-to-one |
+| `ackermann_agreement` | on 0, 1, 2, …, membership is Ackermann's |
+| `posted_inconsistent` | the posted commutative arithmetic is inconsistent |
+| `plain_pair_collision` | with the plain least limit, ⟨0,1⟩ = ⟨ω,0⟩ |
+
+Build: `lake exe cache get && lake build`. Locks: `lake comparator --paranoid`.
+Attacks: `scripts/adversarial.sh /some/empty/directory`. Report: `verification/REPORT.md`.
+
+`InfArith/Calculus` is adapted from the author's MAC-NF repository.

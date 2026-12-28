@@ -1,0 +1,5 @@
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: stats: phases: parse 0.2s (index 0.0s), check 1.7s
+con-leche: stats: check pool: 1.755s wall, 2 workers, 8510 records, busy 3.501s (99.7%); tail 0.001s after the last start, 2 busy then, 0.000s worker-time in it (25.4%)
+con-leche: stats: peak RSS 0.12 GiB
+con-leche: invalid: type mismatch in theorem InfArith.ia_proves_zfc [at theorem InfArith.ia_proves_zfc, fold position 8509] (--verified) t=2.0s

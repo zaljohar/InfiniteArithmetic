@@ -1,0 +1,3 @@
+.lake/
+*.tar.gz
+__pycache__/

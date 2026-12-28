@@ -1,0 +1,11 @@
+core_proves_zfc
+ia_proves_zfc
+core_interprets_zfc
+zfc_consistent_of_core
+ia_consistent
+core_proves_valuation2
+core_proves_successorCardinals
+pairing_total_injective
+ackermann_agreement
+posted_inconsistent
+plain_pair_collision

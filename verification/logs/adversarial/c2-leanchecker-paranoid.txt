@@ -1,0 +1,5 @@
+Lean default kernel rejects the solution: while replaying declaration 'InfArith.ia_proves_zfc':
+(kernel) declaration type mismatch, 'InfArith.ia_proves_zfc' has type
+  forall (φ : InfArith.SFm), (InfArith.ZFC φ) -> (InfArith.Proves InfArith.LIA (InfArith.Th InfArith.Core) (InfArith.Fm.sentence (InfArith.SFm.interp φ)))
+but it is expected to have type
+  forall (φ : InfArith.SFm), (InfArith.ZFC φ) -> (InfArith.Proves InfArith.LIA (InfArith.Th InfArith.IA) (InfArith.Fm.sentence (InfArith.SFm.interp φ)))
