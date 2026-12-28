@@ -2,7 +2,9 @@
 
 [![Verify](https://github.com/zaljohar/InfiniteArithmetic/actions/workflows/verify.yml/badge.svg)](https://github.com/zaljohar/InfiniteArithmetic/actions/workflows/verify.yml)
 
-The paper is [Infinite arithmetic interprets ZFC](https://claude.ai/artifact/VQofFNht6TvsN7PDh84R1Z).
+The paper is *Infinite arithmetic interprets ZFC*: [read it here](paper/paper.md) or [download the PDF](paper/paper.pdf).
+These are copies made on 28 December 2026 of the [online version](https://claude.ai/artifact/VQofFNht6TvsN7PDh84R1Z).
+
 Lean 4.37.1, Mathlib v4.37.1. Start with `InfArith/Definitions.lean` (every definition) and
 `InfArith/Results.lean` (every result). `Proves` is derivability in a finitary calculus, not truth.
 
