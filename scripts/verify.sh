@@ -10,6 +10,9 @@ export PATH="$(lean --print-prefix)/bin:$PATH"
 fail=0
 rec(){ if [ "$3" = 0 ]; then v=PASS; else v=FAIL; fail=1; fi; printf '%s\t%s\t%s\n' "$1" "$2" "$v" | tee -a "$T"; }
 has(){ grep -qF "$2" "$1"; rec "$3" "$4" $?; }
+# Lake replays one harmless notice about Mathlib imports for every dependency of every file,
+# which grows to gigabytes. Only that line is dropped; pipefail keeps the command's exit code.
+quiet(){ grep -v 'which is designed for use with the module system; consider adding' || true; }
 X=$R/work; mkdir -p "$X"
 case $STAGE in
 locks) # from a clean build of this project; statements, axioms and all kernels
@@ -17,7 +20,7 @@ locks) # from a clean build of this project; statements, axioms and all kernels
   cp Challenge.lean "$X/Challenge.lean"; python3 scripts/make-challenge.py && diff -q Challenge.lean "$X/Challenge.lean" >/dev/null
   rec Statements "Challenge.lean equals the definitions and statements of the development" $?
   rm -rf .lake/build
-  lake comparator --paranoid > "$X/comparator-full.txt" 2>&1; c=$?
+  lake comparator --paranoid 2>&1 | quiet > "$X/comparator-full.txt"; c=$?
   grep -E '^(Resolving|Building|Build completed|Running|.*kernel accepts|.*kernel rejects|Your solution|error|✖)' "$X/comparator-full.txt" | cut -c1-300 > "$R/comparator.txt"; echo "exit $c" >> "$R/comparator.txt"
   tail -c 20000 "$X/comparator-full.txt" | cut -c1-500 > "$R/comparator-tail.txt"
   cat "$R/comparator.txt"
@@ -29,7 +32,7 @@ locks) # from a clean build of this project; statements, axioms and all kernels
   has "$R/comparator.txt" 'lean4lean kernel accepts' "Five locks" "L5 lean4lean"
   has "$R/comparator.txt" 'Lean default kernel accepts' "Five locks" "Baseline: Lean default kernel";;
 kernels) # the same kernels directly on an export, then every file at trust level 0
-  lake build InfArith Solution > "$R/build.txt" 2>&1 || { tail -30 "$R/build.txt"; rec Kernels "Build" 1; }
+  lake build InfArith Solution 2>&1 | quiet > "$R/build.txt" || { tail -30 "$R/build.txt"; rec Kernels "Build" 1; }
   F=$X/endpoints.ndjson; E=$(sed 's/^/InfArith./' verification/endpoints.txt | tr '\n' ' ')
   lake env leanexport Solution -- $E > "$F"; rec Kernels "Export of the 11 theorems" $?
   sha256sum < "$F" > "$R/export.sha256"
@@ -72,7 +75,8 @@ report)
     echo "| Group | Check | Result |"; echo "| --- | --- | --- |"; awk -F'\t' '{print "| "$1" | "$2" | "$3" |"}' "$T"; echo
     echo "The audits listed as S1–S5 and S7 are the machine-checked part, in \`verification/SemanticAudit.lean\`. Whether the plain readings there express the intended meaning is a human judgement; see \`verification/REPORT.md\`, which also lists what is not formalized."
   } | tee "$R/SUMMARY.md"
-  [ "$n" = 27 ] && [ "$b" = 0 ] || fail=1;;
+  [ "$n" = 27 ] && [ "$b" = 0 ] || fail=1
+  size=$(du -sm --exclude=work "$R" | cut -f1); [ "$size" -le 20 ] || { echo "results are ${size} MB; expected a few logs"; fail=1; };;
 *) echo "unknown stage $STAGE"; exit 2;;
 esac
 exit $fail
