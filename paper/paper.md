@@ -4,7 +4,7 @@ Dec 28, 2026 · Zuhair Al-Johar
 
 ## Summary
 
-Ackermann’s coding of finite sets by natural numbers extends to the infinite: if every ordinal has a transfinite binary expansion, then “the y-th binary digit of x is 1” is a membership relation that satisfies all of ZFC.
+Ackermann’s coding of finite sets by natural numbers [\[3\]](https://doi.org/10.1007/BF01594179) [\[4\]](https://doi.org/10.1305/ndjfl/1193667707) extends to the infinite: if every ordinal has a transfinite binary expansion, then “the y-th binary digit of x is 1” is a membership relation that satisfies all of ZFC.
 
 **Main Theorem.** Let IA be the theory of ordinals, classes of ordinals and binary values set out in section 1. Define y ∈ x to mean that the numeral with value x has digit 1 at position y. Then IA proves every axiom of ZFC, with quantifiers ranging over all ordinals and equality read as equality.
 
@@ -14,7 +14,7 @@ Three further results are proved:
 - IA is mutually interpretable with Kelley–Morse class theory with global choice, so it is stronger than ZFC (section 7).
 - The value function v cannot be defined from the other symbols, assuming an inaccessible cardinal is consistent (section 7).
 
-The system is a corrected form of one proposed on MathOverflow in [Can Set Theory be turned into Infinite Arithmetic?](https://mathoverflow.net/questions/456029/can-set-theory-be-turned-into-infinite-arithmetic) Section 8 explains the corrections. The Main Theorem, the redundancy of axioms 16 and 19, the consistency of IA (relative to Lean’s foundations), and the two failures shown in section 8 have been [verified in Lean 4](https://github.com/zaljohar/InfiniteArithmetic). Result 6.1 has been verified for the standard finite numbers in every model. The proofs in section 7 were written by Claude and have not been formalized. The paper has not been refereed.
+The system is a corrected form of one proposed on MathOverflow in [Can Set Theory be turned into Infinite Arithmetic?](https://mathoverflow.net/questions/456029/can-set-theory-be-turned-into-infinite-arithmetic) [\[1\]](https://mathoverflow.net/questions/456029/can-set-theory-be-turned-into-infinite-arithmetic), which followed an earlier version [\[2\]](https://mathoverflow.net/questions/455265/can-set-theory-be-interpreted-in-infinite-arithmetic). Section 8 explains the corrections. The Main Theorem, the redundancy of axioms 16 and 19, the consistency of IA (relative to Lean’s foundations), and the two failures shown in section 8 have been [verified in Lean 4](https://github.com/zaljohar/InfiniteArithmetic). Result 6.1 has been verified for the standard finite numbers in every model. The formal proofs [\[15\]](https://github.com/zaljohar/InfiniteArithmetic) are written in Lean 4 [\[16\]](https://doi.org/10.1007/978-3-030-79876-5_37) with the library Mathlib [\[17\]](https://doi.org/10.1145/3372885.3373824) and a proof calculus adapted from [\[18\]](https://github.com/zaljohar/MAC-NF). They were checked with Comparator [\[19\]](https://github.com/leanprover/comparator), Lean’s own kernel, and the checkers lean4lean [\[20\]](https://arxiv.org/abs/2403.14064), nanoda [\[21\]](https://github.com/ammkrn/nanoda_lib), con-leche [\[22\]](https://github.com/leanprover/con-leche) and con-ron [\[23\]](https://github.com/leanprover/con-ron). The proofs in section 7 were written by Claude and have not been formalized. The paper has not been refereed.
 
 **Disclosure.** This paper was drafted by Claude, Anthropic’s AI model. Claude also worked out the corrections and proofs, and wrote the Lean code. The original system and its membership relation are from the MathOverflow question.
 
@@ -99,7 +99,7 @@ Axioms 16 and 19 follow from the others (section 6). They are listed because the
 
 ## 2. Order and arithmetic
 
-The usual facts about ordinals and their arithmetic hold in IA. “Below l” means “among the ordinals x < l”. A collection is **bounded** if it lies below some ordinal. By axioms 2–6, nonempty definable collections have unique least elements, transfinite induction holds, S(x) always exists, and x < y implies S(x) ≤ y.
+The usual facts about ordinals and their arithmetic, as in [\[5\]](https://doi.org/10.1007/3-540-44761-X), hold in IA. “Below l” means “among the ordinals x < l”. A collection is **bounded** if it lies below some ordinal. By axioms 2–6, nonempty definable collections have unique least elements, transfinite induction holds, S(x) always exists, and x < y implies S(x) ≤ y.
 
 **2.1.** Every ordinal is 0, a successor, or a limit.
 
@@ -211,7 +211,7 @@ This proves the Main Theorem. ∎
 
 ## 6. Ackermann’s coding and the redundant axioms
 
-With Valuation 4, the defined membership restricts to Ackermann’s on the finite numbers. Axioms 16 and 19 are consequences of the rest.
+With Valuation 4, the defined membership restricts to Ackermann’s [\[3\]](https://doi.org/10.1007/BF01594179) on the finite numbers. Axioms 16 and 19 are consequences of the rest.
 
 **6.1.** Assume Valuation 4. For every numeral 𝔄 of finite length, v𝔄 is its ordinary binary value. So for finite x, y ∈ x if and only if 2^y occurs in the binary expansion of x.
 
@@ -223,7 +223,7 @@ With Valuation 4, the defined membership restricts to Ackermann’s on the finit
 
 **6.3.** Successor Cardinals follows from the other axioms.
 
-*Proof.* Fix x. Consider the ordinals y for which some class f maps the ordinals below y one-one into those below x. For such f, let R(f) be the class of all ⟨f(a), f(b)⟩ with a ≤ b < y.
+*Proof.* The argument adapts Hartogs’s [\[6\]](https://doi.org/10.1007/BF01458215). Fix x. Consider the ordinals y for which some class f maps the ordinals below y one-one into those below x. For such f, let R(f) be the class of all ⟨f(a), f(b)⟩ with a ≤ b < y.
 
 R(f) determines y. Suppose R(f) = R(g), where g is defined on the ordinals below y′. Then f and g have the same range, and f followed by the inverse of g is an order isomorphism from the ordinals below y to those below y′. By 2.3 in both directions, y = y′.
 
@@ -233,13 +233,13 @@ Sending y to its least such code is therefore one-one with bounded values. By Re
 
 ## 7. Strength and consistency
 
-IA has exactly the strength of Kelley–Morse class theory with global choice (KM).
+IA has exactly the strength of Kelley–Morse class theory [\[7\]](https://search.worldcat.org/oclc/1365153) [\[8\]](https://ci.nii.ac.jp/ncid/BA07858494) with global choice (KM). Interpretations between theories are understood as in [\[9\]](https://catalog.hathitrust.org/Record/004484614).
 
 **7.1.** IA, with or without Valuation 4, and KM are mutually interpretable. So IA is consistent if and only if KM is.
 
 *IA interprets KM.* The sets are the ordinals under ∈ and the classes are IA’s classes, with x identified with E(x). The set axioms are section 5. Class Extensionality and full Comprehension are axioms 11 and 12. Class Replacement is item 8 of section 5, where φ may contain classes. Foundation for classes follows by taking least elements, and < is a global well-order.
 
-*KM interprets IA.* Ordinals are ordinals, classes are classes of ordinals, and + and × are given by the usual recursions. Axioms 1–12 are then standard theorems. By 4.2 and 4.3, numerals correspond to bounded sets of ordinals. Order these sets by three rules:
+*KM interprets IA.* Ordinals are ordinals, classes are classes of ordinals, and + and × are given by the usual recursions. Axioms 1–12 are then standard theorems [\[5\]](https://doi.org/10.1007/3-540-44761-X). By 4.2 and 4.3, numerals correspond to bounded sets of ordinals. Order these sets by three rules:
 
 1. Shorter length comes first.
 2. For equal finite length, the set containing the highest differing position comes later.
@@ -249,11 +249,11 @@ By Power Set, the bounded sets of length at most l form a set. So this is a well
 
 **7.2.** IA proves that ZFC is consistent. If ZFC is consistent, ZFC does not interpret IA.
 
-*Proof.* KM proves the consistency of ZFC, and IA interprets KM. If ZFC interpreted IA, it would interpret its own consistency statement together with basic arithmetic. By the general form of Gödel’s second incompleteness theorem, no consistent axiomatizable theory does that. ∎
+*Proof.* KM proves the consistency of ZFC [\[10\]](https://doi.org/10.4064/fm-37-1-111-124) [\[11\]](https://arxiv.org/abs/1804.09526), and IA interprets KM. If ZFC interpreted IA, it would interpret its own consistency statement together with basic arithmetic. By the general form of Gödel’s second incompleteness theorem [\[12\]](https://doi.org/10.4064/fm-49-1-35-92) [\[13\]](https://doi.org/10.2307/2274231), no consistent axiomatizable theory does that. ∎
 
 **7.3.** Suppose ZFC with an inaccessible cardinal is consistent. Then no formula in the other symbols of IA, even with parameters, defines a function v satisfying Valuation 1 and Uniqueness, provably from the axioms that do not mention v.
 
-*Proof.* Start from a model with an inaccessible κ. A standard symmetric extension gives a model of ZF in which κ is still regular and a limit of cardinals, but the subsets of ω cannot be well-ordered. In that model, take the ordinals below κ, with all their subsets as classes. Axioms 1–12 and 19 hold. A definable v as described would give a one-one map from the subsets of ω into κ, and so a well-order of them, a contradiction. ∎
+*Proof.* Start from a model with an inaccessible κ. A standard symmetric extension [\[5\]](https://doi.org/10.1007/3-540-44761-X) [\[14\]](https://libcat.library.tamu.edu/Record/in00000133189) gives a model of ZF in which κ is still regular and a limit of cardinals, but the subsets of ω cannot be well-ordered. In that model, take the ordinals below κ, with all their subsets as classes. Axioms 1–12 and 19 hold. A definable v as described would give a one-one map from the subsets of ω into κ, and so a well-order of them, a contradiction. ∎
 
 ## 8. Corrections to the posted system
 
@@ -270,7 +270,28 @@ By commutativity and because S is one-one, (B + ω) + A = (B + A) + ω. But (B +
 
 **Smaller changes.** The limit is defined with ≥ in place of a strict inequality, since the strict form would make 0 × ω equal to 1. The axiom No Largest is stated explicitly. Valuation 4 is added to match Ackermann’s coding on finite numbers.
 
-## Sources
+## References
 
-- [Can Set Theory be turned into Infinite Arithmetic?](https://mathoverflow.net/questions/456029/can-set-theory-be-turned-into-infinite-arithmetic) MathOverflow, October 2023: the posted system with classes and binary numerals.
-- [Can set theory be interpreted in infinite arithmetic?](https://mathoverflow.net/questions/455265/can-set-theory-be-interpreted-in-infinite-arithmetic) MathOverflow, September 2023: the earlier first-order system.
+1. Z. Al-Johar, [Can Set Theory be turned into Infinite Arithmetic?](https://mathoverflow.net/questions/456029/can-set-theory-be-turned-into-infinite-arithmetic) MathOverflow, October 2023. *The posted system that IA corrects, and its membership relation.*
+2. Z. Al-Johar, [Can set theory be interpreted in infinite arithmetic?](https://mathoverflow.net/questions/455265/can-set-theory-be-interpreted-in-infinite-arithmetic) MathOverflow, September 2023. *The earlier first-order system.*
+3. W. Ackermann, [Die Widerspruchsfreiheit der allgemeinen Mengenlehre](https://doi.org/10.1007/BF01594179), Mathematische Annalen 114 (1937), 305–315. *The coding of finite sets by numbers: summary and 6.1.*
+4. R. Kaye and T. L. Wong, [On interpretations of arithmetic and set theory](https://doi.org/10.1305/ndjfl/1193667707), Notre Dame Journal of Formal Logic 48 (2007), 497–510. *Modern account of Ackermann’s interpretation, cited in the posted question.*
+5. T. Jech, [Set Theory: The Third Millennium Edition](https://doi.org/10.1007/3-540-44761-X), Springer, 2003. *Ordinals and their arithmetic: section 2 and 7.1. Symmetric extensions: 7.3.*
+6. F. Hartogs, [Über das Problem der Wohlordnung](https://doi.org/10.1007/BF01458215), Mathematische Annalen 76 (1915), 438–443. *The argument adapted in 6.3.*
+7. J. L. Kelley, [General Topology](https://search.worldcat.org/oclc/1365153), Van Nostrand, 1955, appendix. *Kelley–Morse class theory: section 7.*
+8. A. P. Morse, [A Theory of Sets](https://ci.nii.ac.jp/ncid/BA07858494), Academic Press, 1965. *Kelley–Morse class theory: section 7.*
+9. A. Tarski, A. Mostowski and R. M. Robinson, [Undecidable Theories](https://catalog.hathitrust.org/Record/004484614), North-Holland, 1953. *Interpretations between theories: section 7.*
+10. A. Mostowski, [Some impredicative definitions in the axiomatic set-theory](https://doi.org/10.4064/fm-37-1-111-124), Fundamenta Mathematicae 37 (1950), 111–124; [correction](https://doi.org/10.4064/fm-38-1-238), 38 (1951), 238. *Truth for set theory defined with classes, behind the consistency proof in 7.2.*
+11. K. J. Williams, [The Structure of Models of Second-order Set Theories](https://arxiv.org/abs/1804.09526), PhD thesis, City University of New York, 2018. *Modern account of Kelley–Morse and its strength: 7.2.*
+12. S. Feferman, [Arithmetization of metamathematics in a general setting](https://doi.org/10.4064/fm-49-1-35-92), Fundamenta Mathematicae 49 (1960), 35–92. *Incompleteness and interpretations: 7.2.*
+13. P. Pudlák, [Cuts, consistency statements and interpretations](https://doi.org/10.2307/2274231), Journal of Symbolic Logic 50 (1985), 423–441. *General form of the second incompleteness theorem: 7.2.*
+14. T. Jech, [The Axiom of Choice](https://libcat.library.tamu.edu/Record/in00000133189), North-Holland, 1973. *Symmetric extensions in which choice fails: 7.3.*
+15. [InfiniteArithmetic](https://github.com/zaljohar/InfiniteArithmetic), GitHub repository, 2026. *The Lean proofs and verification reports for this paper.*
+16. L. de Moura and S. Ullrich, [The Lean 4 Theorem Prover and Programming Language](https://doi.org/10.1007/978-3-030-79876-5_37), CADE 28, LNAI 12699, Springer, 2021, 625–635. *The proof assistant.*
+17. The mathlib Community, [The Lean Mathematical Library](https://doi.org/10.1145/3372885.3373824), CPP 2020, ACM, 367–381. *The library used, including its ordinals and first-order logic.*
+18. Z. Al-Johar, [MAC-NF](https://github.com/zaljohar/MAC-NF), GitHub repository. *Source of the proof calculus and its completeness theorem in the Lean code.*
+19. [Comparator](https://github.com/leanprover/comparator), GitHub repository, now part of Lean. *Compares the proved statements and axioms with the intended ones.*
+20. M. Carneiro, [Lean4Lean: Verifying a Typechecker for Lean, in Lean](https://arxiv.org/abs/2403.14064), arXiv:2403.14064. *Proof checker.*
+21. [nanoda](https://github.com/ammkrn/nanoda_lib), GitHub repository. *Proof checker written in Rust.*
+22. [con-leche](https://github.com/leanprover/con-leche), GitHub repository. *Proof checker with a consistency proof in Lean.*
+23. [con-ron](https://github.com/leanprover/con-ron), GitHub repository. *Port of con-leche to Rust.*
