@@ -1,0 +1,55 @@
+name: Verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: Kernels, five locks, seven audits, adversarial tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install Lean and Bubblewrap
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq bubblewrap
+          # Ubuntu 24.04 blocks the user namespaces that Comparator's sandbox needs.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Download the Mathlib cache
+        run: |
+          lean --version
+          lake exe cache get $(grep -rhoP '^import \KMathlib\S*' InfArith Challenge.lean | sort -u)
+      - name: Five locks
+        if: ${{ !cancelled() }}
+        run: scripts/verify.sh locks
+      - name: Kernels on the exported proofs
+        if: ${{ !cancelled() }}
+        run: scripts/verify.sh kernels
+      - name: Seven semantic audits
+        if: ${{ !cancelled() }}
+        run: scripts/verify.sh semantic
+      - name: Adversarial tests
+        if: ${{ !cancelled() }}
+        run: scripts/verify.sh adversarial
+      - name: Results
+        if: ${{ !cancelled() }}
+        run: scripts/verify.sh report
+      - name: Show the results on the run page
+        if: always()
+        run: if [ -f results/SUMMARY.md ]; then cat results/SUMMARY.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Upload the results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: verification-results
+          path: |
+            results
+            !results/work
+          if-no-files-found: error

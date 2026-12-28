@@ -43,18 +43,26 @@ P
 for m in 0 1 2 3 4; do ( lake env lean --root=$W/m -o $W/m/M$m.olean $W/m/M$m.lean >$W/m/M$m.log 2>&1
   LEAN_PATH=$(lake env printenv LEAN_PATH):$W/m leanexport M$m -- $E > $W/m$m.nd 2>>$W/m/M$m.log ) & [ $((m%3)) = 2 ] && wait; done; wait
 for m in 0 1 2 3 4; do [ -s $W/m$m.nd ] || { echo "BROKEN TEST: mutant $m was not exported"; exit 1; }; done
-say(){ want=$1; name=$2; code=$3; if { [ $want = accept ] && [ $code = 0 ]; } || { [ $want = reject ] && [ $code != 0 ]; }; then r=OK; else r=UNEXPECTED; fi; printf '%-11s %-7s exit %-3s %s\n' $r $want $code "$name"; }
-cmp(){ timeout 100 lake comparator --challenge-from-export=$W/$2.nd --solution-from-export=$W/$3.nd > $L/$4.txt 2>&1; say $1 "Comparator: $4" $?; }
-( cmp accept m0 sol control; cmp reject m1 sol altered-theorem ) &
-( cmp reject m2 sol altered-ZFC-axiom; cmp reject m3 sol altered-IA-axiom ) &
+BAD=$W/unexpected; rm -f "$BAD"
+# A rejection counts only if the checker ran and objected: 1, or 101 for nanoda's Rust panic.
+# Timeouts (124), missing tools (127), crashes and signals are failures of the test.
+say(){ want=$1; name=$2; code=$3; r=UNEXPECTED
+  case $want-$code in accept-0|reject-1|reject-101) r=OK;; *) touch "$BAD";; esac
+  printf '%-11s %-7s exit %-3s %s\n' $r $want $code "$name"; }
+# Comparator must also give the expected reason.
+cmp(){ timeout 600 lake comparator --challenge-from-export=$W/$2.nd --solution-from-export=$W/$3.nd > $L/$4.txt 2>&1; c=$?
+  grep -qF "$5" $L/$4.txt || c="$c-wrong-reason"; say $1 "Comparator: $4" $c; }
+( cmp accept m0 sol control 'Your solution is okay!'; cmp reject m1 sol altered-theorem "statement do not match: 'InfArith.ia_proves_zfc'" ) &
+( cmp reject m2 sol altered-ZFC-axiom "'InfArith.ZF.powerSet'"; cmp reject m3 sol altered-IA-axiom "'InfArith.Ax.valuation3'" ) &
 wait
-cmp reject m0 m0 sorry-as-solution
-cmp reject m0 m4 hidden-axiom
+cmp reject m0 m0 sorry-as-solution "Illegal axiom detected: 'sorryAx'"
+cmp reject m0 m4 hidden-axiom "Illegal axiom detected: 'InfArith.cheat'"
 chk(){ w=$1; t=$2; for c in leanchecker leanchecker-paranoid lean4lean nanoda con-leche con-ron; do
   case $c in leanchecker*) a="$c --from-export $W/$t.nd";; lean4lean) a="lean4lean --import $W/$t.nd";; nanoda) a="nanoda_bin $W/$t.json";; *) a="$c --verified --jobs=2 $W/$t.nd";; esac
-  timeout 100 $a > $L/$t-$c.txt 2>&1; say $w "$c: $3" $?; done; }
+  timeout 600 $a > $L/$t-$c.txt 2>&1; say $w "$c: $3" $?; done; }
 chk accept sol 'untouched export' &
 chk reject c1 'proof of ia_proves_zfc replaced by 0' &
 chk reject c2 'proof of ia_proves_zfc replaced by another proof' &
 wait
-timeout 100 nanoda_bin $W/noax.json > $L/noax.txt 2>&1; say reject 'nanoda: Classical.choice not permitted' $?
+timeout 600 nanoda_bin $W/noax.json > $L/noax.txt 2>&1; say reject 'nanoda: Classical.choice not permitted' $?
+[ ! -e "$BAD" ]

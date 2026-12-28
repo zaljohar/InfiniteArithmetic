@@ -1,5 +1,7 @@
 # Infinite arithmetic interprets ZFC, in Lean
 
+[![Verify](https://github.com/zaljohar/InfiniteArithmetic/actions/workflows/verify.yml/badge.svg)](https://github.com/zaljohar/InfiniteArithmetic/actions/workflows/verify.yml)
+
 The paper is [Infinite arithmetic interprets ZFC](https://claude.ai/artifact/VQofFNht6TvsN7PDh84R1Z).
 Lean 4.37.1, Mathlib v4.37.1. Start with `InfArith/Definitions.lean` (every definition) and
 `InfArith/Results.lean` (every result). `Proves` is derivability in a finitary calculus, not truth.
@@ -17,6 +19,10 @@ Lean 4.37.1, Mathlib v4.37.1. Start with `InfArith/Definitions.lean` (every defi
 | `plain_pair_collision` | with the plain least limit, ⟨0,1⟩ = ⟨ω,0⟩ |
 
 Build: `lake exe cache get && lake build`. Locks: `lake comparator --paranoid`.
-Attacks: `scripts/adversarial.sh /some/empty/directory`. Report: `verification/REPORT.md`.
+Report: `verification/REPORT.md`.
+
+Every push to `main` runs all the checks on GitHub: the five locks, the kernels, the seven audits and the
+adversarial tests. Each run shows a table of results and keeps the logs as the artifact `verification-results`.
+To run them yourself: `for s in locks kernels semantic adversarial report; do scripts/verify.sh $s; done`.
 
 `InfArith/Calculus` is adapted from the author's MAC-NF repository.
